@@ -1,0 +1,21 @@
+// Loxy begonia: AIDL power HAL on the MediaTek boost nodes of configs/powerhint.json.
+// The Lineage tree expected libperfmgr (hardware/google/pixel), which is not in this tree, so
+// the device had no power HAL at all: no touch or app launch boost.
+
+cc_binary {
+    name: "android.hardware.power-service.mediatek-libperfmgr",
+    relative_install_path: "hw",
+    init_rc: ["android.hardware.power-service.loxy.rc"],
+    vintf_fragments: ["android.hardware.power-service.loxy.xml"],
+    vendor: true,
+    srcs: [
+        "Power.cpp",
+        "service.cpp",
+    ],
+    shared_libs: [
+        "android.hardware.power-V1-ndk",
+        "libbase",
+        "libbinder_ndk",
+        "liblog",
+    ],
+}

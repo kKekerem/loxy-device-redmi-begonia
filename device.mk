@@ -497,3 +497,9 @@ PRODUCT_PACKAGES += \
 # Loxy: second round of ABI shims for MIUI R blobs (tools/patch/begonia_vendor_shims2.py)
 PRODUCT_PACKAGES += \
     libxs
+
+# Loxy: libpowerhalwrap_vendor for the MTK video decoders (32-bit libh264dec_* / libHEVCdec_*
+# / libvp9dec_* need it; the blob list only had the system copies).
+PRODUCT_COPY_FILES += \
+    vendor/redmi/begonia/proprietary/vendor/lib/libpowerhalwrap_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib/libpowerhalwrap_vendor.so \
+    vendor/redmi/begonia/proprietary/vendor/lib64/libpowerhalwrap_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libpowerhalwrap_vendor.so

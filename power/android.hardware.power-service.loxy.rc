@@ -1,0 +1,6 @@
+# Loxy begonia power HAL. Root: the boost nodes in /sys, /proc and /dev/stune belong to root.
+service vendor.power-hal-aidl /vendor/bin/hw/android.hardware.power-service.mediatek-libperfmgr
+    class hal
+    user root
+    group system
+    priority -20
