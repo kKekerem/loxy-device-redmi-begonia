@@ -80,6 +80,11 @@
          autodetected from the Configuration. -->
     <bool name="config_showNavigationBar">true</bool>
 
+    <!-- Loxy: gesture navigation from the first frame (0 = 3 buttons, 2 = gestures). With the
+         stock 3-button default, LoxyServices switched to gestures at runtime during setup and
+         the setup screen showed the buttons and the gesture handle at the same time. -->
+    <integer name="config_navBarInteractionMode">2</integer>
+
     <!-- Whether device supports double tap to wake -->
     <bool name="config_supportDoubleTapWake">true</bool>
 
