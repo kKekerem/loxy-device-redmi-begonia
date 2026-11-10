@@ -83,14 +83,15 @@ on fs
     write /proc/bootprof "INIT:Mount_START"
     write /sys/kernel/debug/tracing/trace_marker "B|1|Mount"
     wait_for_prop hwservicemanager.ready "true"
-    start vendor.boot-hal-1-1
+    # Loxy: non-A/B, no boot control HAL.
+    # start vendor.boot-hal-1-1
     mount_all --early
     exec /system/bin/tune2fs -O has_journal -u 10010 -r 4096 /dev/block/platform/bootdevice/by-name/userdata
     write /sys/kernel/debug/tracing/trace_marker "E"
     write /proc/bootprof "INIT:Mount_END"
     write /sys/block/zram0/comp_algorithm lz4
     write /proc/sys/vm/page-cluster 0
-    write /proc/sys/vm/swappiness 60
+    write /proc/sys/vm/swappiness 100
     write /sys/kernel/mm/swap/vma_ra_enabled false
     swapon_all /vendor/etc/fstab.mt6785
 
@@ -100,7 +101,8 @@ on fs
 on late-fs
     write /proc/bootprof "INIT:late-fs"
     wait_for_prop hwservicemanager.ready "true"
-    exec_start wait_for_keymaster
+    # Loxy: no wait_for_keymaster service in AOSP 17.
+    # exec_start wait_for_keymaster
     mount_all --late
 
 on post-fs
@@ -954,7 +956,8 @@ on property:persist.sys.begonia.dt2w=1
 
 on boot
     # SELinux
-    write /sys/fs/selinux/enforce 1
+    # Loxy: enforcing is chosen by androidboot.selinux, not forced here.
+    # write /sys/fs/selinux/enforce 1
 
     # Disable serial console
     stop console

@@ -1,0 +1,17 @@
+// Loxy: ABI shims for MIUI R blobs on AOSP 17 (tools/patch/begonia_vendor_shims.py)
+
+cc_library_shared {
+    name: "libbshm",
+    vendor: true,
+    srcs: ["libbshm.cpp"],
+    shared_libs: ["libbase"],
+    compile_multilib: "both",
+}
+
+cc_library_shared {
+    name: "libcshim",
+    vendor: true,
+    srcs: ["libcshim.c"],
+    shared_libs: ["libcrypto"],
+    compile_multilib: "64",
+}

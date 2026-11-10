@@ -1,0 +1,16 @@
+// Loxy: second round of ABI shims for MIUI R blobs (tools/patch/begonia_vendor_shims2.py)
+
+cc_library_shared {
+    name: "libxs",
+    vendor: true,
+    srcs: ["libxs.cpp"],
+    shared_libs: [
+        "libbase",
+        "libcutils",
+        "liblog",
+        "libui",
+        "libutils",
+    ],
+    header_libs: ["libaudio_system_headers"],
+    compile_multilib: "both",
+}
