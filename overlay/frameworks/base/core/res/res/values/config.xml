@@ -85,6 +85,16 @@
          the setup screen showed the buttons and the gesture handle at the same time. -->
     <integer name="config_navBarInteractionMode">2</integer>
 
+    <!-- Loxy: a real always-on display (the AOSP default is off: only short pulses on a black
+         screen), with the dimmed wallpaper behind it (the Loxy AOD style "dim_wallpaper"). -->
+    <bool name="config_dozeAlwaysOnDisplayAvailable">true</bool>
+    <bool name="config_dozeSupportsAodWallpaper">true</bool>
+
+    <!-- Loxy: app icons are the Loxy squircle (n = 3.6 superellipse) by default, also without
+         the shape overlay (tools/gen_icon_mask.py 3.6). -->
+    <string name="config_icon_mask" translatable="false">"M 100.00,50.00 L 99.97,59.37 L 99.87,63.76 L 99.70,67.22 L 99.46,70.17 L 99.16,72.78 L 98.79,75.15 L 98.35,77.32 L 97.85,79.32 L 97.27,81.19 L 96.63,82.92 L 95.91,84.55 L 95.13,86.07 L 94.27,87.50 L 93.34,88.83 L 92.33,90.08 L 91.24,91.24 L 90.08,92.33 L 88.83,93.34 L 87.50,94.27 L 86.07,95.13 L 84.55,95.91 L 82.92,96.63 L 81.19,97.27 L 79.32,97.85 L 77.32,98.35 L 75.15,98.79 L 72.78,99.16 L 70.17,99.46 L 67.22,99.70 L 63.76,99.87 L 59.37,99.97 L 50.00,100.00 L 40.63,99.97 L 36.24,99.87 L 32.78,99.70 L 29.83,99.46 L 27.22,99.16 L 24.85,98.79 L 22.68,98.35 L 20.68,97.85 L 18.81,97.27 L 17.08,96.63 L 15.45,95.91 L 13.93,95.13 L 12.50,94.27 L 11.17,93.34 L 9.92,92.33 L 8.76,91.24 L 7.67,90.08 L 6.66,88.83 L 5.73,87.50 L 4.87,86.07 L 4.09,84.55 L 3.37,82.92 L 2.73,81.19 L 2.15,79.32 L 1.65,77.32 L 1.21,75.15 L 0.84,72.78 L 0.54,70.17 L 0.30,67.22 L 0.13,63.76 L 0.03,59.37 L 0.00,50.00 L 0.03,40.63 L 0.13,36.24 L 0.30,32.78 L 0.54,29.83 L 0.84,27.22 L 1.21,24.85 L 1.65,22.68 L 2.15,20.68 L 2.73,18.81 L 3.37,17.08 L 4.09,15.45 L 4.87,13.93 L 5.73,12.50 L 6.66,11.17 L 7.67,9.92 L 8.76,8.76 L 9.92,7.67 L 11.17,6.66 L 12.50,5.73 L 13.93,4.87 L 15.45,4.09 L 17.08,3.37 L 18.81,2.73 L 20.68,2.15 L 22.68,1.65 L 24.85,1.21 L 27.22,0.84 L 29.83,0.54 L 32.78,0.30 L 36.24,0.13 L 40.63,0.03 L 50.00,0.00 L 59.37,0.03 L 63.76,0.13 L 67.22,0.30 L 70.17,0.54 L 72.78,0.84 L 75.15,1.21 L 77.32,1.65 L 79.32,2.15 L 81.19,2.73 L 82.92,3.37 L 84.55,4.09 L 86.07,4.87 L 87.50,5.73 L 88.83,6.66 L 90.08,7.67 L 91.24,8.76 L 92.33,9.92 L 93.34,11.17 L 94.27,12.50 L 95.13,13.93 L 95.91,15.45 L 96.63,17.08 L 97.27,18.81 L 97.85,20.68 L 98.35,22.68 L 98.79,24.85 L 99.16,27.22 L 99.46,29.83 L 99.70,32.78 L 99.87,36.24 L 99.97,40.63 Z"</string>
+    <bool name="config_useRoundIcon">false</bool>
+
     <!-- Whether device supports double tap to wake -->
     <bool name="config_supportDoubleTapWake">true</bool>
 
