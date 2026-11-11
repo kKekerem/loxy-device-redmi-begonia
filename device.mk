@@ -478,7 +478,8 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     device/redmi/begonia/prebuilts/libion_v30/lib/libion.so:$(TARGET_COPY_OUT_VENDOR)/lib/libion.so \
     device/redmi/begonia/prebuilts/libion_v30/lib64/libion.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libion.so \
-    device/redmi/begonia/configs/cgroups.json:$(TARGET_COPY_OUT_VENDOR)/etc/cgroups.json
+    device/redmi/begonia/configs/cgroups.json:$(TARGET_COPY_OUT_VENDOR)/etc/cgroups.json \
+    device/redmi/begonia/configs/task_profiles.json:$(TARGET_COPY_OUT_VENDOR)/etc/task_profiles.json
 
 PRODUCT_COPY_FILES += \
     prebuilts/vndk/v30/arm64/arch-arm-armv8-a/shared/vndk-sp/libprocessgroup.so:$(TARGET_COPY_OUT_VENDOR)/lib/libprocessgroup.so \

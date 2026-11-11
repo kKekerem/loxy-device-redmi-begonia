@@ -34,6 +34,7 @@ enum NodeId {
     GPU_BLOCK_BOOST,
     GPU_DVFS_INTERVAL,
     GPU_SCHED_MODE,
+    GPU_OPP,
     NODE_COUNT,
 };
 
@@ -43,8 +44,10 @@ struct Node {
 };
 
 constexpr Node kNodes[NODE_COUNT] = {
-        {"/sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq", "-1"},
-        {"/sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq", "-1"},
+        // The MIUI 4.14 kernel ignores cpufreq scaling_min_freq writes; MTK PPM sets the
+        // cluster floors ("<cluster> <kHz>", -1 = none; 0 = 6x A55, 1 = 2x A76).
+        {"/proc/ppm/policy/hard_userlimit_min_cpu_freq", "0 -1"},
+        {"/proc/ppm/policy/hard_userlimit_min_cpu_freq", "1 -1"},
         {"/dev/stune/top-app/schedtune.boost", "10"},
         {"/proc/perfmgr/boost_ctrl/eas_ctrl/perfserv_uclamp_min", "0"},
         {"/proc/perfmgr/boost_ctrl/eas_ctrl/perfserv_fg_uclamp_min", "0"},
@@ -57,6 +60,9 @@ constexpr Node kNodes[NODE_COUNT] = {
         {"/sys/kernel/fpsgo/common/gpu_block_boost", "0"},
         {"/sys/devices/platform/13040000.mali/dvfs_period", "100"},
         {"/sys/devices/platform/13040000.mali/js_ctx_scheduling_mode", "0"},
+        // GED reads no GPU load here (gpu_utilization stays 0), so its DVFS never leaves the
+        // lowest OPP (270 MHz); a fixed OPP from the table while drawing, 0 = released.
+        {"/proc/gpufreq/gpufreq_opp_freq", "545000"},
 };
 
 // Hints by priority: a lower id wins a node over a higher one.
@@ -66,18 +72,19 @@ using Hint = std::vector<std::pair<NodeId, const char*>>;
 
 const Hint& hint(int id) {
     static const Hint kLaunch = {
-            {FBT_BOOST_TA, "1"},      {BIG_MIN, "2050000"},   {LITTLE_MIN, "2000000"},
+            {FBT_BOOST_TA, "1"},      {BIG_MIN, "1 2050000"}, {LITTLE_MIN, "0 2000000"},
             {TA_UCLAMP_MIN, "100"},   {UCLAMP_MIN, "100"},    {GPU_BLOCK_BOOST, "101"},
-            {DRAM_OPP, "1"},          {TA_SCHEDTUNE, "40"},
+            {DRAM_OPP, "1"},          {TA_SCHEDTUNE, "40"},   {GPU_OPP, "806000"},
     };
     static const Hint kInteraction = {
-            {LITTLE_MIN, "1275000"}, {BIG_MIN, "1419000"},    {TA_SCHEDTUNE, "40"},
-            {DRAM_OPP, "0"},         {FBT_BHR_OPP, "15"},     {CCI_MODE, "1"},
-            {FG_BOOST, "50"},        {UCLAMP_MIN, "50"},      {FG_UCLAMP_MIN, "50"},
-            {TA_UCLAMP_MIN, "50"},
+            {LITTLE_MIN, "0 1275000"}, {BIG_MIN, "1 1619000"},  {TA_SCHEDTUNE, "40"},
+            {DRAM_OPP, "0"},           {FBT_BHR_OPP, "15"},     {CCI_MODE, "1"},
+            {FG_BOOST, "50"},          {UCLAMP_MIN, "50"},      {FG_UCLAMP_MIN, "50"},
+            {TA_UCLAMP_MIN, "50"},     {GPU_OPP, "720000"},
     };
     static const Hint kExpensiveRendering = {
             {GPU_DVFS_INTERVAL, "75"}, {GPU_SCHED_MODE, "1"}, {GPU_BLOCK_BOOST, "50"},
+            {GPU_OPP, "663000"},
     };
     switch (id) {
         case HINT_LAUNCH:
@@ -89,27 +96,15 @@ const Hint& hint(int id) {
     }
 }
 
-// Touch boost when the framework gives no duration; app launch boost at most this long.
-constexpr std::chrono::milliseconds kInteractionDefault{120};
+// Touch boost when the framework gives no duration (long enough for the spring that follows
+// the finger); app launch boost at most this long.
+constexpr std::chrono::milliseconds kInteractionDefault{1500};
 constexpr std::chrono::milliseconds kLaunchMax{3000};
 
 }  // namespace
 
 Power::Power() {
     for (int n = 0; n < NODE_COUNT; n++) mIdle[n] = kNodes[n].idle;
-    // Releasing a CPU minimum must never depend on the kernel accepting "-1": idle is the
-    // cluster's own lowest frequency.
-    const std::pair<int, const char*> mins[] = {
-            {LITTLE_MIN, "/sys/devices/system/cpu/cpufreq/policy0/cpuinfo_min_freq"},
-            {BIG_MIN, "/sys/devices/system/cpu/cpufreq/policy6/cpuinfo_min_freq"},
-    };
-    for (const auto& [node, path] : mins) {
-        std::string v;
-        if (::android::base::ReadFileToString(path, &v)) {
-            v.erase(v.find_last_not_of(" \n") + 1);
-            if (!v.empty()) mIdle[node] = v;
-        }
-    }
     mTimer = std::thread([this] { timeoutLoop(); });
 }
 
