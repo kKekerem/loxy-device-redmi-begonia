@@ -527,3 +527,10 @@ PRODUCT_COPY_FILES += \
 # Loxy: MIUI libwifi-hal.so is an Android 11 library; the Wi-Fi HAL moves its table entries
 # by name (hardware/interfaces df5e56e).
 PRODUCT_VENDOR_PROPERTIES += ro.vendor.wifi.hal_fn_r=true
+
+# Loxy (user, 11 Nov): the quick settings, shade and app drawer are clear glass over the blurred
+# wallpaper. SurfaceFlinger Kawase blur (Mali-G76 handles it); "expensive" keeps it to the
+# surfaces that ask for it.
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.surface_flinger.supports_background_blur=1 \
+    ro.sf.blurs_are_expensive=1
