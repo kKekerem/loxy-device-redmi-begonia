@@ -54,4 +54,4 @@ $(call inherit-product-if-exists, vendor/gapps/arm64/arm64-vendor.mk)
 PRODUCT_DEFAULT_APEX_PAYLOAD_TYPE := ext4
 
 # YouTube (arm64 build of Google's Play image; vendor/loxy/prebuilt/google/arm64).
-PRODUCT_PACKAGES += GoogleYouTube
+PRODUCT_PACKAGES += GoogleYouTube GoogleChrome GoogleTrichromeLibrary
