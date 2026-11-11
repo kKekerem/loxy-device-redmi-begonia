@@ -328,3 +328,7 @@ persist.device_config.runtime_native.usap_pool_enabled=true
 # Ultra-Fast App Launch Optimization
 dalvik.vm.dex2oat-filter=speed
 dalvik.vm.image-dex2oat-filter=speed
+
+# Loxy: the MTK capture booster asks for vendor.mediatek.hardware.power@2.0::IPower,
+# which Loxy does not have, and crashed camerahalserver on every photo.
+vendor.debug.camera.capture.boost.disable=1

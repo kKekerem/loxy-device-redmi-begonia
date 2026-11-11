@@ -490,7 +490,8 @@ PRODUCT_COPY_FILES += \
 # Loxy: ABI shims for MIUI R blobs (tools/patch/begonia_vendor_shims.py)
 PRODUCT_PACKAGES += \
     libbshm \
-    libcshim
+    libcshim \
+    libloxyril
 
 # Loxy: android.hardware.consumerir.xml removed (AOSP 17 needs an AIDL IR HAL;
 # tools/patch/begonia_vendor_consumerir.py)

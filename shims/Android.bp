@@ -13,5 +13,13 @@ cc_library_shared {
     vendor: true,
     srcs: ["libcshim.c"],
     shared_libs: ["libcrypto"],
+    compile_multilib: "both",
+}
+
+cc_library_shared {
+    name: "libloxyril",
+    vendor: true,
+    srcs: ["libloxyril.cpp"],
+    shared_libs: ["libutils"],
     compile_multilib: "64",
 }
