@@ -97,6 +97,10 @@
 
     <!-- Whether device supports double tap to wake -->
     <bool name="config_supportDoubleTapWake">true</bool>
+    <!-- Loxy 11 Nov: double tap on the always-on display. MIUI reports it through its touch
+         sensor (dumpsys sensorservice: "Touch Sensor", type qti.sensor.touch); with the AOD
+         on, the touch controller is not in gesture mode, so the power HAL path never fired. -->
+    <string name="config_dozeDoubleTapSensorType" translatable="false">qti.sensor.touch</string>
 
     <!-- Indicate whether to allow the device to suspend when the screen is off
          due to the proximity sensor.  This resource should only be set to true

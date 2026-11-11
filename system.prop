@@ -66,3 +66,6 @@ wifi.tethering.interface=ap0
 
 # Zygote
 ro.zygote.preload.enable=0
+
+# Loxy 11 Nov: Turkey by default (no SIM / NITZ on first boot left the phone on GMT).
+persist.sys.timezone=Europe/Istanbul
