@@ -4,6 +4,7 @@
 // still resolves.
 // The entry points carry the old mangled names and take `this` as the first argument.
 #include <ctype.h>
+#include <stdlib.h>
 
 #include <map>
 #include <string>
@@ -58,6 +59,40 @@ bool _ZNK7android11PropertyMap14tryGetPropertyERKNS_7String8ERS1_(const void* se
     auto it = props(self)->find(key.c_str());
     if (it == props(self)->end()) return false;
     out.setTo(it->second.c_str());
+    return true;
+}
+
+// The typed getters as old libutils had them: decimal int, float, bool = int != 0; an empty or
+// malformed value is "not found".
+bool _ZNK7android11PropertyMap14tryGetPropertyERKNS_7String8ERi(const void* self,
+                                                               const String8& key, int32_t& out) {
+    auto it = props(self)->find(key.c_str());
+    if (it == props(self)->end() || it->second.empty()) return false;
+    char* end;
+    long value = strtol(it->second.c_str(), &end, 10);
+    if (*end != '\0') return false;
+    out = static_cast<int32_t>(value);
+    return true;
+}
+
+bool _ZNK7android11PropertyMap14tryGetPropertyERKNS_7String8ERf(const void* self,
+                                                               const String8& key, float& out) {
+    auto it = props(self)->find(key.c_str());
+    if (it == props(self)->end() || it->second.empty()) return false;
+    char* end;
+    float value = strtof(it->second.c_str(), &end);
+    if (*end != '\0') return false;
+    out = value;
+    return true;
+}
+
+bool _ZNK7android11PropertyMap14tryGetPropertyERKNS_7String8ERb(const void* self,
+                                                               const String8& key, bool& out) {
+    int32_t value;
+    if (!_ZNK7android11PropertyMap14tryGetPropertyERKNS_7String8ERi(self, key, value)) {
+        return false;
+    }
+    out = value != 0;
     return true;
 }
 
