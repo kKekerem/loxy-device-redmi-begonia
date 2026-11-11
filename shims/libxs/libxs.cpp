@@ -10,6 +10,7 @@
 #include <string>
 
 #include <android-base/file.h>
+#include <android-base/strings.h>
 #include <system/audio.h>
 #include <ui/GraphicBufferMapper.h>
 #include <ui/Rect.h>
@@ -104,6 +105,16 @@ bool _ZN7android4base15WriteStringToFdERKNSt3__112basic_stringIcNS1_11char_trait
         const std::string& content, int fd) {
     return android::base::WriteStringToFd(content, fd);
 }
+
+// android::base::Trim(const std::string&): AOSP 17 has only the header template. A class
+// return type keeps the C++ calling convention (hidden result pointer) under C linkage.
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wreturn-type-c-linkage"
+std::string _ZN7android4base4TrimERKNSt3__112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE(
+        const std::string& s) {
+    return android::base::Trim(s);
+}
+#pragma clang diagnostic pop
 
 // ------------------------------------------------------------ String8 (libcam.halsensor)
 void _ZN7android7String87toUpperEv(String8* self) {
