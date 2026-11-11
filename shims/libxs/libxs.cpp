@@ -9,6 +9,7 @@
 #include <map>
 #include <string>
 
+#include <android-base/file.h>
 #include <system/audio.h>
 #include <ui/GraphicBufferMapper.h>
 #include <ui/Rect.h>
@@ -63,7 +64,7 @@ bool _ZNK7android11PropertyMap14tryGetPropertyERKNS_7String8ERS1_(const void* se
 }
 
 // The typed getters as old libutils had them: decimal int, float, bool = int != 0; an empty or
-// malformed value is "not found".
+// malformed value is "not found" (11 Nov: camerahalserver did not link without them).
 bool _ZNK7android11PropertyMap14tryGetPropertyERKNS_7String8ERi(const void* self,
                                                                const String8& key, int32_t& out) {
     auto it = props(self)->find(key.c_str());
@@ -94,6 +95,14 @@ bool _ZNK7android11PropertyMap14tryGetPropertyERKNS_7String8ERb(const void* self
     }
     out = value != 0;
     return true;
+}
+
+// ------------------------------------------------------------ libbase (mtk-neuron NNAPI HAL)
+// android::base::WriteStringToFd(const std::string&, borrowed_fd): AOSP 17 takes a string_view.
+// The neuron service also hosts IApuwareUtils, which the camera HAL server waits for at start.
+bool _ZN7android4base15WriteStringToFdERKNSt3__112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEENS0_11borrowed_fdE(
+        const std::string& content, int fd) {
+    return android::base::WriteStringToFd(content, fd);
 }
 
 // ------------------------------------------------------------ String8 (libcam.halsensor)
