@@ -278,8 +278,18 @@
       "Path": "/sys/kernel/ged/hal/custom_boost_gpu_freq",
       "Values": [
         "27",
-        "13",
-        "6"
+        "6",
+        "0"
+      ],
+      "ResetOnInit": true,
+      "DefaultIndex": 0
+    },
+    {
+      "Name": "GPUDVFSMargin",
+      "Path": "/sys/kernel/ged/hal/dvfs_margin_value",
+      "Values": [
+        "20",
+        "10"
       ],
       "ResetOnInit": true,
       "DefaultIndex": 0
@@ -525,19 +535,19 @@
       "PowerHint": "LAUNCH",
       "Node": "GPUFreqFloor",
       "Duration": 3000,
-      "Value": "6"
+      "Value": "0"
     },
     {
       "PowerHint": "INTERACTION",
       "Node": "GPUFreqFloor",
       "Duration": 0,
-      "Value": "13"
+      "Value": "0"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "GPUFreqFloor",
       "Duration": 0,
-      "Value": "13"
+      "Value": "6"
     },
     {
       "PowerHint": "LAUNCH",
