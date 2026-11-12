@@ -43,8 +43,3 @@ allow hal_power_default sysfs_fbt_fteh:dir r_dir_perms;
 allow hal_power_default sysfs_fbt_fteh:file rw_file_perms;
 allow hal_power_default sysfs_fpsgo:dir r_dir_perms;
 allow hal_power_default sysfs_fpsgo:file rw_file_perms;
-
-# Loxy: GPU frequency floor on touch, app launch and expensive rendering (powerhint.json
-# GPUFreqFloor, MTK GED custom boost). LOXY_YAPILACAKLAR_1111 item 88.
-allow hal_power_default sysfs_ged:dir search;
-allow hal_power_default sysfs_ged:file rw_file_perms;
