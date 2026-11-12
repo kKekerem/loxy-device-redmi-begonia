@@ -165,6 +165,12 @@ debug.sf.late.sf.duration=10500000
 debug.sf.phase_offset_threshold_for_next_vsync_ns=6100000
 debug.sf.predict_hwc_composition_strategy=0
 debug.sf.use_phase_offsets_as_durations=1
+# Loxy (12 Nov night, shade_b18 trace): the navigation bar luminance sampling redrew part of
+# the screen on the GPU about 10 times a second during animations (RegionSampling ~3-4 ms each)
+# while the shade was GPU bound (SystemUI waited 13.8 ms per frame for a buffer). Every 300 ms
+# keeps the handle colour right with a third of the work.
+debug.sf.region_sampling_period_ns=300000000
+debug.sf.region_sampling_timer_timeout_ns=300000000
 persist.sys.sf.color_saturation=1.1
 persist.sys.sf.color_mode=0
 persist.sys.sf.native_mode=2
