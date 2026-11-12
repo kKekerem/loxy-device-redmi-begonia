@@ -62,6 +62,9 @@ constexpr Node kNodes[NODE_COUNT] = {
         {"/sys/devices/platform/13040000.mali/js_ctx_scheduling_mode", "0"},
         // GED reads no GPU load here (gpu_utilization stays 0), so its DVFS never leaves the
         // lowest OPP (270 MHz); a fixed OPP from the table while drawing, 0 = released.
+        // Launch, touch / animation and expensive rendering (blur) all use the top OPP
+        // (806 MHz, user 12 Nov: the GPU at its top during animations, automatically for
+        // sudden heavy drawing).
         {"/proc/gpufreq/gpufreq_opp_freq", "545000"},
 };
 
@@ -80,11 +83,11 @@ const Hint& hint(int id) {
             {LITTLE_MIN, "0 1275000"}, {BIG_MIN, "1 1619000"},  {TA_SCHEDTUNE, "40"},
             {DRAM_OPP, "0"},           {FBT_BHR_OPP, "15"},     {CCI_MODE, "1"},
             {FG_BOOST, "50"},          {UCLAMP_MIN, "50"},      {FG_UCLAMP_MIN, "50"},
-            {TA_UCLAMP_MIN, "50"},     {GPU_OPP, "720000"},
+            {TA_UCLAMP_MIN, "50"},     {GPU_OPP, "806000"},
     };
     static const Hint kExpensiveRendering = {
             {GPU_DVFS_INTERVAL, "75"}, {GPU_SCHED_MODE, "1"}, {GPU_BLOCK_BOOST, "50"},
-            {GPU_OPP, "663000"},
+            {GPU_OPP, "806000"},
     };
     switch (id) {
         case HINT_LAUNCH:
