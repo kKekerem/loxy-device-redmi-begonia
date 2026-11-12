@@ -274,6 +274,17 @@
       "DefaultIndex": 0
     },
     {
+      "Name": "GPUFreqFloor",
+      "Path": "/sys/kernel/ged/hal/custom_boost_gpu_freq",
+      "Values": [
+        "27",
+        "13",
+        "6"
+      ],
+      "ResetOnInit": true,
+      "DefaultIndex": 0
+    },
+    {
       "Name": "GPUBlockBoost",
       "Path": "/sys/kernel/fpsgo/common/gpu_block_boost",
       "Values": [
@@ -509,6 +520,24 @@
       "Node": "GPUBlockBoost",
       "Duration": 3000,
       "Value": "101"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "GPUFreqFloor",
+      "Duration": 3000,
+      "Value": "6"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "GPUFreqFloor",
+      "Duration": 0,
+      "Value": "13"
+    },
+    {
+      "PowerHint": "EXPENSIVE_RENDERING",
+      "Node": "GPUFreqFloor",
+      "Duration": 0,
+      "Value": "13"
     },
     {
       "PowerHint": "LAUNCH",
