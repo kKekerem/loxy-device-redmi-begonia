@@ -121,7 +121,11 @@ ro.vendor.colorpick_adjust=true
 ro.vendor.histogram.enable=false
 ro.vendor.jpeg_decode_sw_opt=1
 ro.vendor.mtk_aal_support=1
-ro.vendor.mtk_dre30_support=1
+# Loxy (12 Nov): DRE30 (per-block contrast enhancement) off. The AAL thread (pq@2.2
+# AALMain) processed every frame's block histograms, ~13% of a core all the time, also
+# on AOD; setScreenState(Doze/Off) does not stop it. Backlight control (the rest of AAL)
+# stays on.
+ro.vendor.mtk_dre30_support=0
 ro.vendor.mtk_pq_color_mode=1
 ro.vendor.mtk_pq_support=2
 ro.vendor.xiaomi.bl.poll=true
