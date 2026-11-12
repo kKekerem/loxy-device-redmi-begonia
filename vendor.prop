@@ -151,11 +151,16 @@ ro.vendor.mtk_wappush_support=1
 # Android 17 the apps waited ~20 ms per frame for a buffer (LOXY_YAPILACAKLAR_1111 #24).
 debug.hwui.skia_atrace_enabled=false
 debug.sf.enable_transaction_tracing=false
-debug.sf.early.app.duration=8500000
-debug.sf.early.sf.duration=6500000
-debug.sf.earlyGl.app.duration=8500000
-debug.sf.earlyGl.sf.duration=6500000
-debug.sf.late.app.duration=9000000
+# Loxy (12 Nov): SurfaceFlinger got only 6.5 ms to compose during animations (early /
+# earlyGl), tuned for MIUI R's HWC composition. On Android 17 the full-screen layers are GPU
+# composited (~10 ms), so SF missed every vsync and ran at ~30 fps; apps waited ~28 ms in
+# dequeueBuffer. Pixel-like durations, measured live on the lock screen shade: median frame
+# 32 -> 16 ms, frames in 10 s 664 -> 1156, SF missed frames 100% -> 20%.
+debug.sf.early.app.duration=16600000
+debug.sf.early.sf.duration=16600000
+debug.sf.earlyGl.app.duration=21000000
+debug.sf.earlyGl.sf.duration=13500000
+debug.sf.late.app.duration=16600000
 debug.sf.late.sf.duration=10500000
 debug.sf.phase_offset_threshold_for_next_vsync_ns=6100000
 debug.sf.predict_hwc_composition_strategy=0
