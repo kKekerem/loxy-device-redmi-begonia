@@ -298,6 +298,11 @@
     -->
     <string name="config_mainBuiltInDisplayCutout">M84.0014003,76.0002722 C39.8036856,75.9997279 11.8039716,75.9996372 0.00225823708,76 C-11.8004588,76.0003629 -39.8012115,76.0004536 -84,76.0002722 L-84,-4.19220214e-13 L84.0014003,-4.19220214e-13 L84.0014003,76.0002722 Z</string>
 
+    <!-- Loxy (item 108): what the UI keeps free at the top is the island's idle capsule around
+         the notch (~376 px wide at 396 dpi plus its shoulders), not just the 168 px notch. The
+         real path above stays the camera shape the island is drawn around. -->
+    <string name="config_mainBuiltInDisplayCutoutRectApproximation">M -200,0 L 200,0 L 200,76 L -200,76 Z</string>
+
     <!-- Array of ConnectivityManager.TYPE_xxxx values allowable for tethering -->
     <!-- Common options are [1, 4] for TYPE_WIFI and TYPE_MOBILE_DUN or
     <!== [0,1,5,7] for TYPE_MOBILE, TYPE_WIFI, TYPE_MOBILE_HIPRI and TYPE_BLUETOOTH -->
