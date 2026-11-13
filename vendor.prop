@@ -156,12 +156,20 @@ debug.sf.enable_transaction_tracing=false
 # composited (~10 ms), so SF missed every vsync and ran at ~30 fps; apps waited ~28 ms in
 # dequeueBuffer. Pixel-like durations, measured live on the lock screen shade: median frame
 # 32 -> 16 ms, frames in 10 s 664 -> 1156, SF missed frames 100% -> 20%.
+# Loxy (14 Nov night, flash/shade_1114a..f): with those, SF still showed every second frame
+# on the lock screen and the shade ("SurfaceFlinger Stuffing"): its CPU work (~9 ms) fit, but
+# the previous present fence signalled ~0.3 ms after the vsync, so SF skipped a frame for back
+# pressure. The GPU is not the limit (35-47 % busy at 806 MHz). A 25 ms SF budget lets SF work
+# on the next frame while the previous one is still being presented: in the first 600 ms of a
+# shade opening / closing 14-19 frames (12-15 skips) -> 22-30 frames (2-4 skips). 20 ms was
+# half-way; 25 ms on early / earlyGl only was worse on closing (the late config is used then).
+# Cost: ~8 ms more latency.
 debug.sf.early.app.duration=16600000
-debug.sf.early.sf.duration=16600000
+debug.sf.early.sf.duration=25000000
 debug.sf.earlyGl.app.duration=21000000
-debug.sf.earlyGl.sf.duration=13500000
+debug.sf.earlyGl.sf.duration=25000000
 debug.sf.late.app.duration=16600000
-debug.sf.late.sf.duration=10500000
+debug.sf.late.sf.duration=25000000
 debug.sf.phase_offset_threshold_for_next_vsync_ns=6100000
 debug.sf.predict_hwc_composition_strategy=0
 debug.sf.use_phase_offsets_as_durations=1
