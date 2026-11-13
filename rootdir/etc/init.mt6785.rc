@@ -971,6 +971,29 @@ on init
     mkdir /dev/stune/rt 0755 system system
     chown system system /dev/stune/top-app/schedtune.boost
     chown system system /dev/stune/foreground/schedtune.boost
+    # The task profiles move processes and threads from system_server (LOXY_YAPILACAKLAR_1111.md
+    # item 100): without these the schedtune half of MaxPerformance failed, SystemUI and every
+    # app brought to the front later kept their fork-time group and missed the touch boost.
+    chown system system /dev/stune/tasks
+    chown system system /dev/stune/cgroup.procs
+    chown system system /dev/stune/top-app/tasks
+    chown system system /dev/stune/top-app/cgroup.procs
+    chown system system /dev/stune/foreground/tasks
+    chown system system /dev/stune/foreground/cgroup.procs
+    chown system system /dev/stune/background/tasks
+    chown system system /dev/stune/background/cgroup.procs
+    chown system system /dev/stune/rt/tasks
+    chown system system /dev/stune/rt/cgroup.procs
+    chmod 0664 /dev/stune/tasks
+    chmod 0664 /dev/stune/cgroup.procs
+    chmod 0664 /dev/stune/top-app/tasks
+    chmod 0664 /dev/stune/top-app/cgroup.procs
+    chmod 0664 /dev/stune/foreground/tasks
+    chmod 0664 /dev/stune/foreground/cgroup.procs
+    chmod 0664 /dev/stune/background/tasks
+    chmod 0664 /dev/stune/background/cgroup.procs
+    chmod 0664 /dev/stune/rt/tasks
+    chmod 0664 /dev/stune/rt/cgroup.procs
 
 on property:sys.boot_completed=1
     write /dev/stune/top-app/schedtune.prefer_idle 1
