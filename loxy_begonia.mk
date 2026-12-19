@@ -45,13 +45,4 @@ PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 # Nor userfaultfd / MREMAP_DONTUNMAP: preopt for the concurrent copying GC ART really uses.
 PRODUCT_ENABLE_UFFD_GC := false
 
-# The bring-up PC may use adb without tapping "allow" (userdebug, the owner's own key;
-# 29 Oct this key was put into /adb_keys by hand).
-PRODUCT_ADB_KEYS := device/redmi/begonia/configs/loxy_pc_adbkey.pub
-
-# GApps (MindTheGapps arm64; no Google SetupWizard, LoxySetup provisions the device).
-$(call inherit-product-if-exists, vendor/gapps/arm64/arm64-vendor.mk)
 PRODUCT_DEFAULT_APEX_PAYLOAD_TYPE := ext4
-
-# YouTube (arm64 build of Google's Play image; vendor/loxy/prebuilt/google/arm64).
-PRODUCT_PACKAGES += GoogleYouTube GoogleChrome GoogleTrichromeLibrary
