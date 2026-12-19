@@ -3,8 +3,7 @@ ro.audio.silent=0
 ro.config.vc_call_vol_steps=7
 ro.config.media_vol_steps=15
 
-# Blur
-persist.sys.sf.disable_blurs=1
+# Blur: persist.sys.sf.disable_blurs (2022 tree) removed 16 Dec 2026; Android 17 reads no such key.
 
 # Brand
 Build.BRAND=MTK
@@ -69,3 +68,7 @@ ro.zygote.preload.enable=0
 
 # Loxy 11 Nov: Turkey by default (no SIM / NITZ on first boot left the phone on GMT).
 persist.sys.timezone=Europe/Istanbul
+# Loxy item 52: key places on the right edge (fraction of the display height, natural orientation) for the key
+# press effect. Redmi Note 8 Pro: volume rocker above the power key. Estimated from the body (161.35 mm) and the
+# 6.53" panel (~150.6 mm); the user fine-tunes them in Loxy UI > Hareket > Tus konumlari.
+ro.loxy.key_pos=vol_up:0.260,vol_down:0.355,power:0.475
