@@ -105,9 +105,10 @@ PRODUCT_PACKAGES += \
     android.hardware.drm@1.0-impl:64 \
     android.hardware.drm-service.clearkey
 
-# FM Radio
-PRODUCT_PACKAGES += \
-    RevampedFMRadio
+# FM Radio is available only with the app source in the checkout.
+ifneq ($(wildcard packages/apps/RevampedFMRadio/Android.mk),)
+PRODUCT_PACKAGES += RevampedFMRadio
+endif
 
 # Gatekeeper
 PRODUCT_PACKAGES += \
